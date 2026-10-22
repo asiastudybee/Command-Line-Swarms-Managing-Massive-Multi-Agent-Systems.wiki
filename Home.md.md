@@ -1,0 +1,3 @@
+Welcome to the Command-Line-Swarms-Managing-Massive-Multi-Agent-Systems wiki!
+
+Today we'll be learning about low cost or free DIY options, available to anybody with a decent computer, based on the concept of managing a multi agent swarm system where AI agents work simultaneously together on a task to do something interesting. There has been some news recently about exciting projects done with multiple hundreds of AI agents working together and simultaneously to solve especially medical challenges, so understanding what setup options are available now and how long everything takes run a scenario should provide valuable insight into the feasibility of orchestrating this kind of a task without a super computer or expensive server setup.
