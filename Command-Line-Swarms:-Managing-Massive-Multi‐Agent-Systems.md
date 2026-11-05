@@ -8,7 +8,9 @@ For llama3.1’s 8B model, I wanted to try and see how many instances in a swarm
 	
 There are a few other places, besides locally on a laptop, where potentially much larger Ollama LLM Multi Agent Swarms can run in parallel. However, for UCLA students and professors, we have potential access to UCLA’s Hoffman2 high performance compute cluster which is UCLA’s high performing local computing resource for students who created accounts and received sponsorship from a professor. It has potentially a much larger set of resources than a home laptop to be able to run a massive multi agent system swarm. One might think that there is also the free Google Colaboratory (Google Colab) environment, but this option is quite limited to reasonably small and relatively quick tasks. There’s also the Kaggle Notebook that currently  limits GPU/TPU usage to 30 hours per week. 
 
-Either way, as technology gets better, and as smaller LLMs become more highly intelligent and specialized, it might be possible, either now or in the future, to run hundreds or thousands of very lightweight, highly specialized, embedded LLMs such as the ~620 MB dengcao/EmbeddingGemma:300m
+Either way, as technology gets better, and as smaller LLMs become more highly intelligent and specialized, it might be possible, either now or in the future, to run hundreds or thousands of very lightweight, highly specialized, embedded LLMs such as the ~620 MB dengcao/EmbeddingGemma:300m. Another issue with running too many of these LLMs locally is that they take up GPU processing power very quickly, and when other GPU related tasks are needed, such as training an LLM, the computer will not be able to perform everything in parallel. 
+
+Also, to get an understanding of how large the context window is for the 8B parameter llama3.1 model, the terminal emits a notification message warning about the models’ ~8k token limit. With an average English char to token ratio of about 21 to 5, this would mean we can ask questions to this LLM with approximately up to 33,000 chars as input. 
 
 
 
