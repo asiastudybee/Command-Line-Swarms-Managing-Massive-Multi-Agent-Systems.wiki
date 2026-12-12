@@ -37,14 +37,21 @@ In order to test the setup and the pocket llamas in a meaningful and realistic w
 2. Model: The MLPClassifier (multi-layer perceptron) from python’s scikit-learn package was selected as the machine learning classifier model with adjustable hyperparameters being hidden_layer_sizes, alpha, and learning_rate_init.
 3. Three tuning iterations: Over 3 epochs (three full training events), 100 agents per task were created in a loop (for i in range(1, 101)) with async_execution=True [4], [5], and the agents coordinated and learned from their results with a blackboard_history cumulative string variable that saved each agent’s hyperparameter selections and results. This cumulative string variable was then passed to the new set of 100 agents at the start of each new epoch.
 
-The Evaluation: Running all 100 ollama/qwen2.5-coder:7b agents and waiting for them to completely finish the first epoch with all of their results accumulated in the blackboard_history variable took approximately 2 minutes. Ollama was showing 12.3% CPU usage, 2993.9 MB (on average) memory (RAM) usage, and 0.1 MB/s disk usage. Throughout the entire experiment, the dedicated NVIDIA RTX 4070 GPU memory showed it was only using 4.6GB the entire time. And a little while after the test, the GPU memory went back down to 0GB.
+## Results: 
+
+Running all 100 ollama/qwen2.5-coder:7b agents and waiting for them to completely finish the first epoch with all of their results accumulated in the blackboard_history variable took approximately 2 minutes. Ollama was showing 12.3% CPU usage, 2993.9 MB (on average) memory (RAM) usage, and 0.1 MB/s disk usage. Throughout the entire experiment, the dedicated NVIDIA RTX 4070 GPU memory showed it was only using 4.6GB the entire time. And a little while after the test, the GPU memory went back down to 0GB.
 
 <img width="267" height="65" alt="image" src="https://github.com/user-attachments/assets/624615db-f735-4061-89f4-4af14533b8d6" />
-Code Snippet 1. CrewAI LLM setup: Ollama used the localhost server at port 11434 and the ollama/qwen2.5-coder:7b LLM model
+
+Figure 1. Code Snippet 1. CrewAI LLM setup: Ollama used the localhost server at port 11434 and the ollama/qwen2.5-coder:7b LLM model
 
 <img width="432" height="496" alt="image" src="https://github.com/user-attachments/assets/8332a9c1-e2a1-4e50-937c-a6b1ac1da815" />
 
+Figure 2. Terminal output of the complete 3-epoch test run using 3 concurrent LLM agents, showing per-agent hyperparameter selections (`Neurons`, `Alpha`, `LR`), test accuracies across epochs 1–3, and the final best accuracy of 97.37%.
+
 <img width="442" height="248" alt="image" src="https://github.com/user-attachments/assets/ba7abc44-c5ee-4429-b530-7cf20e1f05ab" />
+
+Figure 3. Terminal output showing the final agents (Agents 85–100) of the 100-agent swarm completing Epoch 1 around the 2-minute timer mark and beginning Epoch 2.
 
 ---
 
