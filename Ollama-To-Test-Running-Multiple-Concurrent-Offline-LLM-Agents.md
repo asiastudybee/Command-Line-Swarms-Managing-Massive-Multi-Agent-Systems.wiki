@@ -1,11 +1,11 @@
 Welcome to the Ollama To Test Running Multiple Concurrent Offline LLM Agents wiki!
 
-Introduction
+**Introduction**
 Running large scale multi-agent artificial intelligent (AI) systems – where dozens or hundreds of large language models (LLMs) collaborate together in parallel to solve a problem – has become an interesting topic and concept that is commonly mentioned in the news. But, how practical is it to accomplish something like this to solve any challenge? Since supercomputers and large cloud clusters can vary in cost, availability, and setup complexity, a reasonable question is how would a researcher go about using free open-source software running on their laptop computer to tackle a challenge using multiple parallel LLM agents? And how many useful LLM agents are expected to be able to work together?
 
 This article contains expected hardware limits when running parallel LLM agents via Ollama on a commercially available personal computer. It also describes how get setup to run experiments, how the local LLMs handle text processing, and there’s a step by step walkthrough of an experiment where 100 LLM agents were tasked with working together in parallel to try and narrow down the best set of classifier hyperparameters for a machine learning model. Bottlenecks and limitations encountered will be described and this article quickly mentions a few other larger scale cloud-related options that could be available and useful to UCLA students and professors that are looking to manage a much larger project. 
 
-Background: Local LLMs and Ollama
+**Background: Local LLMs and Ollama**
 Currently, it’s not practical to expect to be able to run thousands of full-scale offline LLMs on the average computer today without any additional hardware or cloud connections. Even hoping to run a hundred offline LLMs on a typical personal laptop seems doubtfully feasible unless possibly if the LLMs are very small and highly specialized for the task. However, figuring out how or where to get hundreds or thousands of specialized micro LLMs and measuring their usefulness will need to be saved for a future article. However, this article’s purpose is about conveying what does work and what can be expected: such as open-weight LLM models that have been pretrained, are around a 5GB file download, and which can respond to prompts within a few seconds. 
 
 When a message is passed to an open source, offline, 5GB LLM from Ollama (a pocket llama), (the inference step) where the input contains letters, numbers, and symbols, (not image data unless specifically trained on images), the text string gets converted into tokens which goes through a dense embedding ID mapping process, and then gets matrix multiplied though the model’s neural network layers of fixed pretrained weights. 
@@ -18,7 +18,7 @@ Context window size indicates approximately how large an input to a single worki
 Shared GPU Memory vs VRAM is an essential concept to know before spending money on a new computer for LLM processing. An NVIDIA GeForce RTX 4070 GPU might come with 8GB of dedicated VRAM and 15.9GB of shared GPU memory – the 8GB VRAM GPU size is the most essential part of the GPU system that allows Ollama to accelerate model requests with CUDA fully inside the GPU. Shared GPU memory processes with RAM which is much slower for LLM processing[2], [3].
 Python driver script - Although the models can receive input text in different ways, it’s helpful to use a python driver script that imports pydantic’s BaseModel, and Field, and imports crewai’s Agent, Task, Crew, and LLM in order to work parallel pocket llamas, and to setup the entire experiment and have the constraints, tasking, and full coordination of the entire experiment done all in one script [4], [5].
 
-Step-by-Step Setup and a Walkthrough
+**Step-by-Step Setup and a Walkthrough**
 The experiment was performed on a laptop with 32GB of RAM, an i9 Intel CPU, an Intel UHD Graphics iGPU, and an NVIDIA GeForce RTX 4070 Laptop GPU that contains 8GB of dedicated VRAM. The software used to manage the parallel processing pocket llamas included the Ollama server/CLI [1] and python running on a Git Bash (MINGW64) terminal (unix-like command shell). 
 
 Autonomously Tuning a Classifier’s Hyperparameters
@@ -35,11 +35,11 @@ coder_llm = LLM(
 )
 Code Snippet 1. CrewAI LLM setup: Ollama used the localhost server at port 11434 and the ollama/qwen2.5-coder:7b LLM model
 
-Conclusion
+**Conclusion**
 Using a 32GB RAM + Intel i9 laptop with an NVIDIA GeForce RTX 4070 laptop GPU to manage/coordinate/facilitate 100 ollama/qwen2.5-coder:7b agents with CrewAI to perform MLPClassifier CPU-based training, the first epoch was completed in about 2 minutes with 12.3% CPU usage, 2993.9MB of RAM usage, and 0.1MB/s of disk usage [1], [4], [5]. 
 
 
-REFERENCES
+**REFERENCES**
 [1] Ollama, "qwen2.5-coder," ollama.com, 2026. [Online]. Available: https://ollama.com/library/qwen2.5-coder [Accessed: Dec. 11, 2026].
 
 [2] OllamaHerd, "Ollama Parallel Requests: How to Set OLLAMA_NUM_PARALLEL," ollamaherd.com, Dec. 1, 2026. [Online]. Available: https://ollamaherd.com/guides/ollama-concurrent-requests [Accessed: Dec. 11, 2026].
