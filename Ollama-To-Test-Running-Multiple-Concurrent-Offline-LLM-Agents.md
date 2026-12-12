@@ -47,7 +47,7 @@ Figure 1. Code Snippet 1. CrewAI LLM setup: Ollama used the localhost server at 
 
 <img width="432" height="496" alt="image" src="https://github.com/user-attachments/assets/8332a9c1-e2a1-4e50-937c-a6b1ac1da815" />
 
-Figure 2. Terminal output of the complete 3-epoch test run using 3 concurrent LLM agents, showing per-agent hyperparameter selections (`Neurons`, `Alpha`, `LR`), test accuracies across epochs 1–3, and the final best accuracy of 97.37%.
+Figure 2. Terminal output of the complete 3-epoch test run using 3 concurrent LLM agents (an identical setup to the 100-agent test except with 3 agents instead of 100, showing the full 3-epoch terminal output flow that cannot be seen in the 100-agent run), displaying per-agent hyperparameter selections (`Neurons`, `Alpha`, `LR`), test accuracies across epochs 1–3, and the final best accuracy of 97.37%.
 
 <img width="442" height="248" alt="image" src="https://github.com/user-attachments/assets/ba7abc44-c5ee-4429-b530-7cf20e1f05ab" />
 
@@ -72,5 +72,3 @@ Using a 32GB RAM + Intel i9 laptop with an NVIDIA GeForce RTX 4070 laptop GPU to
 [4] CrewAI, "Tasks - CrewAI Documentation," docs.crewai.com, 2026. [Online]. Available: https://docs.crewai.com/v1.15.33/en/concepts/tasks [Accessed: Dec. 11, 2026].
 
 [5] CrewAI, "Sequential Processes - CrewAI Documentation," docs.crewai.com, 2026. [Online]. Available: https://docs.crewai.com/v1.11.0/en/learn/sequential-process [Accessed: Dec. 11, 2026].
-
-[6] UCLA Institute for Digital Research and Education (IDRE), "Requesting an account," UCLA Hoffman2 Cluster, Feb. 26, 2023. [Online]. Available: https://www.hoffman2.idre.ucla.edu/Accounts/Requesting-an-account.html [Accessed: Dec. 11, 2026].
