@@ -34,6 +34,11 @@ The Evaluation: Running all 100 ollama/qwen2.5-coder:7b agents and waiting for t
 <img width="267" height="65" alt="image" src="https://github.com/user-attachments/assets/624615db-f735-4061-89f4-4af14533b8d6" />
 Code Snippet 1. CrewAI LLM setup: Ollama used the localhost server at port 11434 and the ollama/qwen2.5-coder:7b LLM model
 
+<img width="432" height="496" alt="image" src="https://github.com/user-attachments/assets/8332a9c1-e2a1-4e50-937c-a6b1ac1da815" />
+
+<img width="442" height="248" alt="image" src="https://github.com/user-attachments/assets/ba7abc44-c5ee-4429-b530-7cf20e1f05ab" />
+
+
 
 **Conclusion**
 Using a 32GB RAM + Intel i9 laptop with an NVIDIA GeForce RTX 4070 laptop GPU to manage/coordinate/facilitate 100 ollama/qwen2.5-coder:7b agents with CrewAI to perform MLPClassifier CPU-based training, the first epoch was completed in about 2 minutes with 12.3% CPU usage, 2993.9MB of RAM usage, and 0.1MB/s of disk usage [1], [4], [5]. 
