@@ -25,13 +25,15 @@ Autonomously Tuning a Classifier’s Hyperparameters
 In order to test the setup and the pocket llamas in a meaningful and realistic way, a CrewAI swarm [4], [5] using ollama/qwen2.5-coder:7b [1] was used with python’s CPU-based scikit-learn classifier to propose and evaluate/tune hyperparameters for a machine learning project. 
 
 Dataset: The Breast Cancer Wisconsin Dataset was used, and it was separated into 80% used for training and 20% used for testing. (A validation set was not used at the time, but future experiments will ideally use 15% of the data for validation and 15% for testing.)
+
 Model: The MLPClassifier (multi-layer perceptron) from python’s scikit-learn package was selected as the machine learning classifier model with adjustable hyperparameters being hidden_layer_sizes, alpha, and learning_rate_init.
 Three tuning iterations: Over 3 epochs (three full training events), 100 agents per task were created in a loop (for i in range(1, 101)) with async_execution=True [4], [5], and the agents coordinated and learned from their results with a blackboard_history cumulative string variable that saved each agent’s hyperparameter selections and results. This cumulative string variable was then passed to the new set of 100 agents at the start of each new epoch. 
+
 The Evaluation: Running all 100 ollama/qwen2.5-coder:7b agents and waiting for them to completely finish the first epoch with all of their results accumulated in the blackboard_history variable took approximately 2 minutes. Ollama was showing 12.3% CPU usage, 2993.9 MB (on average) memory (RAM) usage, and 0.1 MB/s disk usage. Throughout the entire experiment, the dedicated NVIDIA RTX 4070 GPU memory showed it was only using 4.6GB the entire time. And a little while after the test, the GPU memory went back down to 0GB.  
 
 <img width="267" height="65" alt="image" src="https://github.com/user-attachments/assets/624615db-f735-4061-89f4-4af14533b8d6" />
-
 Code Snippet 1. CrewAI LLM setup: Ollama used the localhost server at port 11434 and the ollama/qwen2.5-coder:7b LLM model
+
 
 **Conclusion**
 Using a 32GB RAM + Intel i9 laptop with an NVIDIA GeForce RTX 4070 laptop GPU to manage/coordinate/facilitate 100 ollama/qwen2.5-coder:7b agents with CrewAI to perform MLPClassifier CPU-based training, the first epoch was completed in about 2 minutes with 12.3% CPU usage, 2993.9MB of RAM usage, and 0.1MB/s of disk usage [1], [4], [5]. 
