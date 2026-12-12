@@ -31,13 +31,13 @@ The experiment was performed on a laptop with 32GB of RAM, an i9 Intel CPU, an I
 
 ### Autonomously Tuning a Classifier’s Hyperparameters
 
-In order to test the setup and the pocket llamas in a meaningful and realistic way, a machine learning project was chosen as the core of the experiment where there were initially 10 parallel pocket llamas using python’s CPU-based scikit-learn classifier to tune hyperparameters for a machine learning model.
+In order to test the setup and the pocket llamas in a meaningful and realistic way, a machine learning project was chosen as the core of the experiment where there were initially 100 parallel pocket llamas using python’s CPU-based scikit-learn classifier to tune hyperparameters for a machine learning model.
 
 1. Dataset: The Breast Cancer Wisconsin Dataset was used, and it was separated into 80% used for training and 20% used for testing. (A validation set was not used at the time, but future experiments will ideally use 15% of the data for validation and 15% for testing.)
 2. Model: The MLPClassifier (multi-layer perceptron) from python’s scikit-learn package was selected as the machine learning classifier model with adjustable hyperparameters being hidden_layer_sizes, alpha, and learning_rate_init.
 3. Three tuning iterations: Over 3 epochs (three full training events), 100 agents per task were created in a loop (for i in range(1, 101)) with async_execution=True [4], [5], and the agents coordinated and learned from their results with a blackboard_history cumulative string variable that saved each agent’s hyperparameter selections and results. This cumulative string variable was then passed to the new set of 100 agents at the start of each new epoch.
 
-## Results: 
+## Results
 
 Running all 100 ollama/qwen2.5-coder:7b agents and waiting for them to completely finish the first epoch with all of their results accumulated in the blackboard_history variable took approximately 2 minutes. Ollama was showing 12.3% CPU usage, 2993.9 MB (on average) memory (RAM) usage, and 0.1 MB/s disk usage. Throughout the entire experiment, the dedicated NVIDIA RTX 4070 GPU memory showed it was only using 4.6GB the entire time. And a little while after the test, the GPU memory went back down to 0GB.
 
